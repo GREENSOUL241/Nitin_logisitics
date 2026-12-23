@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FloatingNav from '../components/FloatingNav.astro';
+import HeroCinematic from '../components/HeroCinematic.astro';
+import IntroPanel from '../components/IntroPanel.astro';
+---
+
+<BaseLayout>
+  <FloatingNav />
+
+  <main id="main-content">
+    <HeroCinematic />
+    <IntroPanel />
+  </main>
+
+  <script>
+    import '../scripts/hero-motion.ts';
+  </script>
+</BaseLayout>

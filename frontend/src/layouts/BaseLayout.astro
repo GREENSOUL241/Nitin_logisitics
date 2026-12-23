@@ -1,0 +1,49 @@
+---
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Nitin Logistics — Transport Company in Bhiwandi | All-India Freight',
+  description = 'Nitin Logistics (est. 2012, Bhiwandi). 21 self-owned MH-04 vehicles providing reliable full truck load, container and road transport across 21 Indian states and UTs.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B1623" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href={SITE.media.heroPoster} fetchpriority="high" />
+    <title>{title}</title>
+    <script is:inline>
+      // Mark JS availability cleanly before first paint so progressive reveals never trap content
+      document.documentElement.classList.add('js-ready');
+    </script>
+  </head>
+  <body class="bg-navy-deep text-white antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-orange focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-navy"
+    >
+      Skip to main content
+    </a>
+
+    <slot />
+  </body>
+</html>

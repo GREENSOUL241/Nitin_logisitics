@@ -1,0 +1,194 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section
+  id="top"
+  data-hero-stage
+  class="relative z-10 min-h-[100svh] w-full bg-navy-deep"
+  aria-label="Nitin Logistics cinematic hero"
+>
+  <!-- Sticky full-viewport cinema canvas that lingers and scales back as the intro sheet glides over it -->
+  <div class="sticky top-0 flex h-[100svh] w-full flex-col justify-end overflow-hidden bg-navy-deep">
+    <!-- Scroll-driven recession wrapper (separated from entrance clip-path expansion) -->
+    <div data-hero-scroll-wrap class="absolute inset-0 h-full w-full will-change-transform">
+    <!-- Expanding Aperture Video Frame -->
+    <div
+      data-hero-frame
+      class="absolute inset-0 h-full w-full overflow-hidden bg-navy will-change-transform"
+    >
+      <!-- Pointer-parallax media plane -->
+      <div
+        data-parallax-media
+        class="absolute -inset-[4%] h-[108%] w-[108%] will-change-transform"
+      >
+        <!-- Instant LCP Poster Image (bespoke twilight container truck) -->
+        <img
+          id="hero-poster"
+          src={SITE.media.heroPoster}
+          alt="Heavy commercial container freight truck travelling at blue hour on a multi-lane highway"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+          class="absolute inset-0 h-full w-full object-cover object-[66%_54%] transition-opacity duration-700 ease-out"
+        />
+
+        <!-- Progressive HTML5 looping background video (temporary licensed placeholder: Mixkit #1919) -->
+        <video
+          id="hero-video"
+          data-src={SITE.media.heroVideo}
+          poster={SITE.media.heroPoster}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          class="hero-video-grade absolute inset-0 h-full w-full object-cover object-[60%_56%] opacity-0 transition-opacity duration-1000 ease-out"
+        >
+        </video>
+      </div>
+
+      <!-- Light, edge-focused atmospheric grading so trucks stay crisp & prominent -->
+      <div class="hero-brand-tint pointer-events-none absolute inset-0"></div>
+      <div class="hero-vignette pointer-events-none absolute inset-0"></div>
+      <div class="film-grain pointer-events-none absolute inset-0"></div>
+
+      <!-- Subtle technical route/axle SVG geometry layer (MVP Logistics industrial precision nod) -->
+      <svg
+        data-parallax-grid
+        class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16] will-change-transform"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M90 0v900M1350 0v900" stroke="#FFFFFF" stroke-width="0.6" stroke-dasharray="3 9" />
+        <path d="M0 785h1440" stroke="#FFFFFF" stroke-width="0.6" stroke-opacity="0.5" />
+        <!-- Sweeping corridor trajectory vector across right side -->
+        <path
+          d="M520 820 C760 660, 1020 430, 1460 220"
+          stroke="#F5821F"
+          stroke-width="1"
+          stroke-opacity="0.55"
+          stroke-dasharray="5 7"
+        />
+        <circle cx="1142" cy="368" r="5" fill="#F5821F" fill-opacity="0.85" />
+        <circle cx="1142" cy="368" r="14" stroke="#F5821F" stroke-width="0.8" stroke-opacity="0.45" />
+      </svg>
+    </div>
+    </div>
+
+    <!-- Foreground Editorial Typography & Actions (lower-left anchored so center/right truck breathes) -->
+    <div
+      data-parallax-copy
+      class="relative z-20 mx-auto flex w-full max-w-[1640px] flex-col justify-end px-5 pb-24 pt-28 sm:px-8 sm:pb-20 lg:px-10 lg:pb-16 will-change-transform"
+    >
+      <div data-pointer-copy class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 will-change-transform">
+        <!-- Oversized Condensed Display Stack -->
+        <div class="lg:col-span-8">
+          <div
+            data-hero-eyebrow
+            class="mb-4 flex flex-wrap items-center gap-3 text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-white/86 sm:mb-5"
+          >
+            <span class="inline-block h-[2px] w-10 bg-orange" aria-hidden="true"></span>
+            <span>Bhiwandi · MH-04</span>
+            <span class="text-orange" aria-hidden="true">/</span>
+            <span>21 States &amp; UTs</span>
+            <span class="hidden text-orange sm:inline" aria-hidden="true">/</span>
+            <span class="hidden text-slate-muted sm:inline">Est. 2012</span>
+          </div>
+
+          <h1 class="hero-headline text-white drop-shadow-[0_12px_36px_rgba(6,13,22,0.45)]">
+            <span class="mask-line">
+              <span data-hero-line>Moving</span>
+            </span>
+            <span class="mask-line">
+              <span data-hero-line class="text-white">
+                Businesses<span class="text-orange">.</span>
+              </span>
+            </span>
+            <span class="mask-line">
+              <span data-hero-line class="text-orange">Forward.</span>
+            </span>
+          </h1>
+
+          <div
+            data-hero-sub
+            class="mt-6 flex flex-col gap-6 sm:mt-7 sm:flex-row sm:items-end sm:justify-between lg:max-w-[680px]"
+          >
+            <p class="max-w-[44ch] text-[0.98rem] leading-relaxed text-white/86 sm:text-[1.06rem]">
+              Reliable transportation &amp; freight solutions across India — powered by
+              <strong class="font-semibold text-white">21 self-owned vehicles</strong> operating from our Bhiwandi dispatch hub.
+            </p>
+          </div>
+
+          <div data-hero-actions class="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8">
+            <a href="#company-intro" class="btn-primary">
+              <span>Explore Company</span>
+              <svg class="btn-arrow h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <button type="button" data-open-dispatch class="btn-ghost cursor-pointer">
+              <span class="relative h-2 w-2 rounded-full bg-orange" aria-hidden="true"></span>
+              <span>Talk to Dispatch</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Minimal Right-Edge Telemetry, Pause Control & Scroll Cue -->
+        <div
+          data-hero-hud
+          class="flex items-end justify-between gap-6 lg:col-span-4 lg:flex-col lg:items-end lg:justify-end"
+        >
+          <!-- Accessible Video Playback Control -->
+          <div class="flex flex-col items-start gap-2 lg:items-end">
+            <button
+              type="button"
+              id="video-toggle"
+              aria-pressed="false"
+              aria-label="Pause background video"
+              class="nav-module flex h-11 cursor-pointer items-center gap-2.5 rounded-full px-4 text-[0.72rem] font-semibold tracking-[0.12em] uppercase text-white/92 transition-colors hover:text-orange"
+            >
+              <span id="video-toggle-icon" class="flex h-4 w-4 items-center justify-center" aria-hidden="true">
+                <!-- Pause icon (default when autoplaying) -->
+                <svg id="icon-pause" class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor">
+                  <rect x="3" y="2.5" width="3.5" height="11" rx="1" />
+                  <rect x="9.5" y="2.5" width="3.5" height="11" rx="1" />
+                </svg>
+                <!-- Play icon -->
+                <svg id="icon-play" class="hidden h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M4 2.5l9.5 5.5L4 13.5V2.5Z" />
+                </svg>
+              </span>
+              <span id="video-toggle-label">Pause Film</span>
+            </button>
+
+            <p class="hidden max-w-[260px] text-right text-[0.62rem] tracking-[0.06em] text-white/56 sm:block">
+              {SITE.coordinates} · Placeholder video: Mixkit #1919
+            </p>
+          </div>
+
+          <!-- Animated Vertical Scroll Cue -->
+          <a
+            href="#company-intro"
+            class="group hidden items-center gap-3 text-[0.68rem] font-semibold tracking-[0.18em] uppercase text-white/74 transition-colors hover:text-white sm:flex"
+            aria-label="Scroll to company introduction"
+          >
+            <span>Scroll</span>
+            <span class="scroll-beam relative block h-14 w-[2px] overflow-hidden rounded-full bg-white/22"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll-progress hairline along bottom edge of cinema frame -->
+    <div
+      data-hero-progress
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[2px] origin-left scale-x-0 bg-orange"
+    ></div>
+  </div>
+</section>
