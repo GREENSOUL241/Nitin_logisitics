@@ -1,0 +1,91 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer
+  class="relative z-20 w-full border-t border-white/10 bg-[#0B1623] pt-16 pb-28 text-white md:pb-14"
+  aria-label="Footer"
+>
+  <div class="mx-auto w-full max-w-[1640px] px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12">
+      <!-- Brand Column with Updated Official Logo -->
+      <div class="md:col-span-4">
+        <a href="#top" class="inline-block" aria-label="Nitin Logistics Home">
+          <img
+            src="/assets/nitin-logo.webp"
+            alt="Nitin Logistics"
+            width="262"
+            height="90"
+            loading="lazy"
+            decoding="async"
+            class="h-12 w-auto object-contain"
+          />
+        </a>
+        <p class="mt-4 max-w-[36ch] text-[0.9rem] leading-relaxed text-slate-muted">
+          {SITE.tagline}
+        </p>
+        <p class="mt-3 text-[0.8rem] font-medium text-white/75">
+          {SITE.city} · Est. {SITE.established}
+        </p>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="md:col-span-4">
+        <h3 class="font-display text-[0.86rem] font-bold tracking-[0.16em] uppercase text-orange">
+          Navigation
+        </h3>
+        <ul class="mt-4 grid grid-cols-2 gap-y-2.5 gap-x-4 text-[0.9rem] text-white/85">
+          <li><a href="#company-intro" class="hover:text-orange">Overview</a></li>
+          <li><a href="#services" class="hover:text-orange">Services</a></li>
+          <li><a href="#fleet" class="hover:text-orange">Fleet</a></li>
+          <li><a href="#quote" class="hover:text-orange">Get a Quote</a></li>
+          <li><a href="#coverage" class="hover:text-orange">Coverage Map</a></li>
+          <li><a href="#clients" class="hover:text-orange">Clients</a></li>
+          <li><a href="#recognition" class="hover:text-orange">Recognition</a></li>
+          <li><a href="#process" class="hover:text-orange">Process &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Direct Dispatch Contact Column (all 3 numbers) -->
+      <div class="md:col-span-4">
+        <h3 class="font-display text-[0.86rem] font-bold tracking-[0.16em] uppercase text-orange">
+          Direct Dispatch
+        </h3>
+        <ul class="mt-4 space-y-2 text-[0.92rem]">
+          {SITE.phones.map((phone) => (
+            <li class="flex items-center justify-between gap-2">
+              <a href={`tel:${phone.tel}`} class="font-semibold text-white hover:text-orange">
+                {phone.display}
+              </a>
+              <a
+                href={phone.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[0.76rem] font-semibold uppercase tracking-[0.06em] text-[#5ef094] hover:underline"
+              >
+                WhatsApp
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 text-[0.84rem] text-slate-muted">
+          Email:{' '}
+          <a href={`mailto:${SITE.email}`} class="text-white/90 hover:text-orange">
+            {SITE.email}
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-7 text-[0.78rem] text-slate-muted sm:flex-row sm:items-center">
+      <p>© {new Date().getFullYear()} {SITE.name}. Bhiwandi, Maharashtra.</p>
+      <a
+        href="#top"
+        class="inline-flex min-h-[40px] items-center gap-2 font-semibold uppercase tracking-[0.1em] text-white/85 hover:text-orange"
+      >
+        <span>Back to top</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+</footer>

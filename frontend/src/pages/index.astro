@@ -3,6 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FloatingNav from '../components/FloatingNav.astro';
 import HeroCinematic from '../components/HeroCinematic.astro';
 import IntroPanel from '../components/IntroPanel.astro';
+import ServicesStacked from '../components/ServicesStacked.astro';
+import FleetSelector from '../components/FleetSelector.astro';
+import QuoteSection from '../components/QuoteSection.astro';
+import CoverageSection from '../components/CoverageSection.astro';
+import ProcessFaq from '../components/ProcessFaq.astro';
+import ClientsSection from '../components/ClientsSection.astro';
+import RecognitionSection from '../components/RecognitionSection.astro';
+import FooterSection from '../components/FooterSection.astro';
 ---
 
 <BaseLayout>
@@ -11,7 +19,16 @@ import IntroPanel from '../components/IntroPanel.astro';
   <main id="main-content">
     <HeroCinematic />
     <IntroPanel />
+    <ServicesStacked />
+    <FleetSelector />
+    <CoverageSection />
+    <QuoteSection />
+    <ProcessFaq />
+    <ClientsSection />
+    <RecognitionSection />
   </main>
+
+  <FooterSection />
 
   <script>
     import '../scripts/hero-motion.ts';

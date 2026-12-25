@@ -1,0 +1,727 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section
+  id="quote"
+  class="quote-grid-bg relative z-20 w-full bg-navy-deep py-20 text-white sm:py-24 lg:py-28"
+  aria-labelledby="quote-heading"
+>
+  <div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <!-- Centered Editorial Heading matching reference 01-quote-cft.webp -->
+    <div class="mx-auto max-w-[660px] text-center">
+      <p class="font-display text-[0.82rem] font-bold tracking-[0.18em] uppercase text-orange">
+        Get a Truck Quote
+      </p>
+      <h2
+        id="quote-heading"
+        tabindex="-1"
+        class="font-display mt-2.5 text-[clamp(2.6rem,5.2vw,4.2rem)] leading-[0.95] font-extrabold tracking-[-0.015em] text-white focus:outline-none"
+      >
+        Tell us about your route.
+      </h2>
+      <p class="mt-3.5 text-[0.98rem] leading-relaxed text-slate-muted sm:text-[1.04rem]">
+        Tell us where you need a truck and your cargo details. Our team will share a tailored quote.
+      </p>
+    </div>
+
+    <!-- Dark Navy Two-Column Enquiry Card -->
+    <form
+      id="quote-form"
+      data-quote-form
+      method="post"
+      action="/api/leads"
+      novalidate
+      class="mx-auto mt-10 max-w-[820px] rounded-[20px] border border-white/12 bg-[#111F2C]/95 p-5 shadow-[0_24px_64px_rgba(6,13,22,0.55)] sm:p-8 lg:p-10"
+    >
+      <!-- Form Header Strip -->
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-2.5">
+          <svg class="h-5 w-5 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+            <path d="M15 18H9" />
+            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+            <circle cx="17" cy="18" r="2" />
+            <circle cx="7" cy="18" r="2" />
+          </svg>
+          <span class="font-display text-[1.1rem] font-bold tracking-[0.04em] uppercase text-white">
+            Route &amp; Load Enquiry
+          </span>
+        </div>
+        <span class="text-[0.76rem] font-medium tracking-[0.06em] uppercase text-slate-muted">
+          Pan-India FTL / PTL
+        </span>
+      </div>
+
+      <!-- Two-column desktop / single-column mobile fields -->
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- Required: Name -->
+        <div>
+          <label for="q-name" class="mb-1.5 block text-[0.82rem] font-semibold text-white/92">
+            Your Name <span class="text-orange" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="q-name"
+            name="name"
+            type="text"
+            required
+            minlength="2"
+            maxlength="80"
+            autocomplete="name"
+            placeholder="e.g. Rahul Sharma"
+            class="quote-input"
+          />
+          <p class="mt-1 hidden text-[0.76rem] text-[#FF8A65]" data-err="name"></p>
+        </div>
+
+        <!-- Required: Mobile (+91 + 10 digits starting 6-9) -->
+        <div>
+          <label for="q-mobile" class="mb-1.5 block text-[0.82rem] font-semibold text-white/92">
+            Mobile Number <span class="text-orange" aria-hidden="true">*</span>
+          </label>
+          <div class="flex min-h-[48px] overflow-hidden rounded-xl border border-white/15 bg-[#0B1623] focus-within:border-orange">
+            <span class="flex shrink-0 items-center border-r border-white/10 bg-white/[0.04] px-3.5 text-[0.88rem] font-semibold text-slate-muted">
+              +91
+            </span>
+            <input
+              id="q-mobile"
+              name="mobile"
+              type="tel"
+              required
+              inputmode="numeric"
+              pattern="[6-9][0-9]{9}"
+              maxlength="10"
+              autocomplete="tel-national"
+              placeholder="98765 43210"
+              class="min-h-[48px] w-full bg-transparent px-3.5 text-[0.94rem] text-white placeholder:text-slate-muted/55 focus:outline-none"
+            />
+          </div>
+          <p class="mt-1 hidden text-[0.76rem] text-[#FF8A65]" data-err="mobile"></p>
+        </div>
+
+        <!-- Required: Pickup -->
+        <div>
+          <label for="q-pickup" class="mb-1.5 block text-[0.82rem] font-semibold text-white/92">
+            Pickup Location <span class="text-orange" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="q-pickup"
+            name="pickup"
+            type="text"
+            required
+            maxlength="120"
+            placeholder="Enter pickup city, state or PIN code"
+            class="quote-input"
+          />
+          <p class="mt-1 hidden text-[0.76rem] text-[#FF8A65]" data-err="pickup"></p>
+        </div>
+
+        <!-- Required: Delivery -->
+        <div>
+          <label for="q-delivery" class="mb-1.5 block text-[0.82rem] font-semibold text-white/92">
+            Delivery Location <span class="text-orange" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="q-delivery"
+            name="delivery"
+            type="text"
+            required
+            maxlength="120"
+            placeholder="Enter delivery city, state or PIN code"
+            class="quote-input"
+          />
+          <p class="mt-1 hidden text-[0.76rem] text-[#FF8A65]" data-err="delivery"></p>
+        </div>
+
+        <!-- Optional: Truck Requirement -->
+        <div>
+          <label for="q-vehicle" class="mb-1.5 block text-[0.82rem] font-semibold text-white/92">
+            Truck Requirement <span class="font-normal text-slate-muted">(optional)</span>
+          </label>
+          <select id="q-vehicle" name="vehicle" class="quote-input">
+            <option value="">Let dispatch recommend</option>
+            {SITE.fleet.map((v) => (
+              <option value={v.id}>{v.name}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Optional: Approximate Load Weight (kg/tonnes toggle, submits normalized kg) -->
+        <div>
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <label for="q-weight" class="text-[0.82rem] font-semibold text-white/92">
+              Approximate Load Weight <span class="font-normal text-slate-muted">(optional)</span>
+            </label>
+            <div class="inline-flex rounded-lg bg-[#0B1623] p-0.5 text-[0.7rem] font-semibold">
+              <button
+                type="button"
+                data-weight-unit="kg"
+                aria-pressed="true"
+                class="weight-unit-btn cursor-pointer rounded-md px-2 py-0.5 text-navy bg-orange"
+              >
+                kg
+              </button>
+              <button
+                type="button"
+                data-weight-unit="tonnes"
+                aria-pressed="false"
+                class="weight-unit-btn cursor-pointer rounded-md px-2 py-0.5 text-slate-muted"
+              >
+                tonnes
+              </button>
+            </div>
+          </div>
+          <input
+            id="q-weight"
+            name="weight_input"
+            type="number"
+            min="0.01"
+            max="1000000"
+            step="any"
+            inputmode="decimal"
+            placeholder="e.g. 1200 kg"
+            class="quote-input"
+          />
+          <p class="mt-1 hidden text-[0.76rem] text-[#FF8A65]" data-err="weight"></p>
+        </div>
+
+        <!-- Optional CFT Calculator Panel (PRD v4.1) -->
+        <div
+          id="cft-panel"
+          data-cft-panel
+          class="rounded-2xl border border-white/12 bg-[#0B1623]/85 p-4 sm:p-5 md:col-span-2"
+        >
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+              <span class="text-[0.86rem] font-bold text-white">CFT Details (Cubic Feet)</span>
+              <span class="text-[0.72rem] text-slate-muted">Optional</span>
+            </div>
+
+            <!-- Compact Mode Toggle: Skip | Total CFT | L × W × H -->
+            <div
+              role="group"
+              aria-label="Cargo volume calculation mode"
+              class="inline-flex self-start rounded-xl border border-white/10 bg-[#111F2C] p-1 sm:self-auto"
+            >
+              <button
+                type="button"
+                data-cft-mode="none"
+                aria-pressed="true"
+                class="cft-mode-btn min-h-[38px] cursor-pointer rounded-lg px-3 text-[0.76rem] font-bold transition-colors bg-orange text-navy"
+              >
+                Skip
+              </button>
+              <button
+                type="button"
+                data-cft-mode="total"
+                aria-pressed="false"
+                class="cft-mode-btn min-h-[38px] cursor-pointer rounded-lg px-3 text-[0.76rem] font-semibold text-slate-muted transition-colors hover:text-white"
+              >
+                Total CFT
+              </button>
+              <button
+                type="button"
+                data-cft-mode="dimensions"
+                aria-pressed="false"
+                class="cft-mode-btn min-h-[38px] cursor-pointer rounded-lg px-3 text-[0.76rem] font-semibold text-slate-muted transition-colors hover:text-white"
+              >
+                L × W × H
+              </button>
+            </div>
+          </div>
+
+          <input type="hidden" name="volume_mode" value="none" />
+
+          <!-- Mode: Total CFT -->
+          <div data-cft-total hidden class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <label for="q-total-cft" class="mb-1.5 block text-[0.78rem] font-semibold text-white/88">
+                Estimated Volume (CFT)
+              </label>
+              <div class="flex min-h-[48px] items-center rounded-xl border border-white/15 bg-[#111F2C] pr-3 focus-within:border-orange">
+                <input
+                  id="q-total-cft"
+                  name="total_cft"
+                  type="number"
+                  min="0.001"
+                  max="1000000"
+                  step="any"
+                  inputmode="decimal"
+                  disabled
+                  placeholder="e.g. 650"
+                  class="min-h-[48px] w-full bg-transparent px-3.5 text-[0.94rem] text-white placeholder:text-slate-muted/55 focus:outline-none"
+                />
+                <span class="text-[0.76rem] font-bold tracking-[0.06em] uppercase text-slate-muted">CFT</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-center rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+              <p class="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-slate-muted">
+                Estimated cargo volume
+              </p>
+              <p data-cft-output-direct class="mt-0.5 font-display text-[1.35rem] font-bold text-white">
+                Enter volume in CFT
+              </p>
+              <p class="mt-0.5 text-[0.74rem] text-slate-muted">Dispatch will confirm truck fit.</p>
+            </div>
+          </div>
+
+          <!-- Mode: L × W × H -->
+          <div data-cft-dims hidden class="mt-4 space-y-4">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <div>
+                <label for="q-len" class="mb-1 block text-[0.74rem] font-semibold text-white/86">Length</label>
+                <input id="q-len" name="length" type="number" min="0.000001" step="any" inputmode="decimal" disabled placeholder="10" class="quote-input" />
+              </div>
+              <div>
+                <label for="q-wid" class="mb-1 block text-[0.74rem] font-semibold text-white/86">Width</label>
+                <input id="q-wid" name="width" type="number" min="0.000001" step="any" inputmode="decimal" disabled placeholder="6" class="quote-input" />
+              </div>
+              <div>
+                <label for="q-hgt" class="mb-1 block text-[0.74rem] font-semibold text-white/86">Height</label>
+                <input id="q-hgt" name="height" type="number" min="0.000001" step="any" inputmode="decimal" disabled placeholder="5" class="quote-input" />
+              </div>
+              <div>
+                <label for="q-unit" class="mb-1 block text-[0.74rem] font-semibold text-white/86">Unit</label>
+                <select id="q-unit" name="unit" disabled class="quote-input">
+                  <option value="ft">Feet (ft)</option>
+                  <option value="in">Inches (in)</option>
+                  <option value="cm">Centimetres (cm)</option>
+                  <option value="m">Metres (m)</option>
+                </select>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label for="q-qty" class="mb-1 block text-[0.74rem] font-semibold text-white/86">Packages</label>
+                <input id="q-qty" name="quantity" type="number" min="1" max="10000" step="1" value="1" inputmode="numeric" disabled class="quote-input" />
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 sm:flex-row sm:items-center">
+              <div>
+                <p class="text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-slate-muted">
+                  Estimated cargo volume
+                </p>
+                <p data-cft-output-dims class="font-display text-[1.35rem] font-bold text-orange">
+                  Enter dimensions &amp; identical package count
+                </p>
+              </div>
+              <p class="text-[0.76rem] text-slate-muted">Dispatch will confirm truck fit.</p>
+            </div>
+          </div>
+
+          <p role="status" data-cft-status class="sr-only">CFT skipped.</p>
+        </div>
+
+        <!-- Optional: Cargo Details -->
+        <div class="md:col-span-2">
+          <label for="q-cargo" class="mb-1.5 block text-[0.82rem] font-semibold text-white/92">
+            Cargo Details <span class="font-normal text-slate-muted">(optional)</span>
+          </label>
+          <textarea
+            id="q-cargo"
+            name="cargo"
+            rows="3"
+            maxlength="500"
+            placeholder="Type of goods, palletized or loose, loading/unloading notes..."
+            class="w-full rounded-xl border border-white/15 bg-[#0B1623] px-3.5 py-3 text-[0.94rem] text-white placeholder:text-slate-muted/55 focus:border-orange focus:outline-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Honeypot Trap (hidden from humans) -->
+      <div hidden aria-hidden="true">
+        <label for="q-trap">Leave this field blank</label>
+        <input id="q-trap" name="confirm_business_email" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <!-- Primary Submit Action -->
+      <div class="mt-6">
+        <button
+          type="submit"
+          id="quote-submit-btn"
+          class="flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-orange px-6 text-[0.92rem] font-extrabold tracking-[0.05em] uppercase text-navy transition-colors hover:bg-orange-hover disabled:cursor-wait disabled:opacity-65"
+        >
+          <span>Get My Quote</span>
+          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <p class="mt-3 text-center text-[0.76rem] text-slate-muted">
+          We use your enquiry details only to respond with your freight quote.{' '}
+          <a href="#recognition" class="text-white/85 underline decoration-orange/60 underline-offset-4 hover:text-orange">
+            Privacy &amp; terms notice
+          </a>
+        </p>
+      </div>
+
+      <!-- Submission Status / Honest Fallback Banner -->
+      <div
+        id="quote-status-box"
+        role="status"
+        aria-live="polite"
+        hidden
+        class="mt-5 rounded-xl border border-white/15 bg-[#0B1623] p-4 text-left"
+      >
+        <p id="quote-status-text" class="text-[0.9rem] font-medium text-white"></p>
+
+        <div id="quote-fallback-actions" hidden class="mt-4 space-y-3 border-t border-white/10 pt-3">
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              id="quote-retry-btn"
+              class="min-h-[44px] cursor-pointer rounded-lg border border-orange px-4 text-[0.78rem] font-bold uppercase tracking-[0.06em] text-orange transition-colors hover:bg-orange hover:text-navy"
+            >
+              Retry Submission
+            </button>
+          </div>
+          <p class="text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-slate-muted">
+            Or send directly to a dispatch line:
+          </p>
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {SITE.phones.map((p) => (
+              <div class="flex items-center justify-between gap-2 rounded-lg bg-white/[0.04] px-3 py-2">
+                <a href={`tel:${p.tel}`} class="font-display text-[1rem] font-bold text-white hover:text-orange">
+                  {p.display}
+                </a>
+                <a
+                  href={p.whatsapp}
+                  data-quote-wa={p.tel}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-md bg-[#25D366]/20 px-2.5 py-1 text-[0.7rem] font-bold uppercase text-[#5ef094] hover:bg-[#25D366] hover:text-navy"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .quote-grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .quote-input {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #0B1623;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.94rem;
+    color: #ffffff;
+  }
+
+  .quote-input::placeholder {
+    color: rgba(148, 163, 184, 0.55);
+  }
+
+  .quote-input:focus {
+    outline: none;
+    border-color: #F5821F;
+  }
+</style>
+
+<script>
+  import { cargoVolume } from '../lib/enquiry.mjs';
+
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  if (form) {
+    const val = (name: string) => String(new FormData(form).get(name) ?? '').trim();
+    const el = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+    const modeInput = el('volume_mode') as HTMLInputElement;
+    const modeButtons = form.querySelectorAll<HTMLButtonElement>('[data-cft-mode]');
+    const totalWrap = form.querySelector<HTMLElement>('[data-cft-total]')!;
+    const dimsWrap = form.querySelector<HTMLElement>('[data-cft-dims]')!;
+    const outDirect = form.querySelector<HTMLElement>('[data-cft-output-direct]')!;
+    const outDims = form.querySelector<HTMLElement>('[data-cft-output-dims]')!;
+    const cftStatus = form.querySelector<HTMLElement>('[data-cft-status]')!;
+
+    const weightBtns = form.querySelectorAll<HTMLButtonElement>('[data-weight-unit]');
+    const weightInput = el('weight_input') as HTMLInputElement;
+    let weightUnit: 'kg' | 'tonnes' = 'kg';
+
+    const statusBox = document.getElementById('quote-status-box')!;
+    const statusText = document.getElementById('quote-status-text')!;
+    const fallbackActions = document.getElementById('quote-fallback-actions')!;
+    const retryBtn = document.getElementById('quote-retry-btn')!;
+    const submitBtn = document.getElementById('quote-submit-btn') as HTMLButtonElement;
+
+    let idempotencyKey = '';
+    let lastPayloadSig = '';
+
+    // Weight kg/tonnes toggle (submits normalized kg)
+    weightBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.weightUnit as 'kg' | 'tonnes';
+        if (next === weightUnit) return;
+        weightUnit = next;
+        weightBtns.forEach((b) => {
+          const active = b.dataset.weightUnit === weightUnit;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-orange', active);
+          b.classList.toggle('text-navy', active);
+          b.classList.toggle('text-slate-muted', !active);
+        });
+        weightInput.placeholder = weightUnit === 'kg' ? 'e.g. 1200 kg' : 'e.g. 5 tonnes';
+      });
+    });
+
+    function computeVolume(): number | null {
+      return cargoVolume({
+        mode: modeInput.value,
+        total: val('total_cft'),
+        length: val('length'),
+        width: val('width'),
+        height: val('height'),
+        unit: val('unit') || 'ft',
+        quantity: val('quantity') || '1',
+      });
+    }
+
+    function updateCftUI() {
+      const mode = modeInput.value;
+      const isTotal = mode === 'total';
+      const isDims = mode === 'dimensions';
+
+      totalWrap.hidden = !isTotal;
+      dimsWrap.hidden = !isDims;
+
+      totalWrap.querySelectorAll<HTMLInputElement>('input').forEach((i) => {
+        i.disabled = !isTotal;
+        if (!isTotal) i.value = '';
+      });
+      dimsWrap.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select').forEach((i) => {
+        i.disabled = !isDims;
+      });
+
+      modeButtons.forEach((btn) => {
+        const active = btn.dataset.cftMode === mode;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('bg-orange', active);
+        btn.classList.toggle('text-navy', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-slate-muted', !active);
+        btn.classList.toggle('font-semibold', !active);
+      });
+
+      if (mode === 'none') {
+        cftStatus.textContent = 'CFT skipped.';
+        return;
+      }
+
+      try {
+        const v = computeVolume();
+        const formatted = v !== null ? `${v.toLocaleString('en-IN', { maximumFractionDigits: 3 })} CFT` : '';
+        if (isTotal) {
+          outDirect.textContent = formatted || 'Enter volume in CFT';
+          outDirect.classList.toggle('text-orange', Boolean(formatted));
+          outDirect.classList.toggle('text-white', !formatted);
+        }
+        if (isDims) {
+          outDims.textContent = formatted || 'Enter dimensions & package count';
+        }
+        cftStatus.textContent = formatted ? `Estimated cargo volume: ${formatted}. Dispatch will confirm truck fit.` : '';
+      } catch (err) {
+        const msg = (err as Error).message;
+        if (isTotal) outDirect.textContent = val('total_cft') ? msg : 'Enter volume in CFT';
+        if (isDims) {
+          const hasAny = val('length') || val('width') || val('height');
+          outDims.textContent = hasAny ? msg : 'Enter dimensions & identical package count';
+        }
+      }
+    }
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modeInput.value = btn.dataset.cftMode || 'none';
+        updateCftUI();
+      });
+    });
+
+    document.getElementById('cft-panel')?.addEventListener('input', updateCftUI);
+    document.getElementById('cft-panel')?.addEventListener('change', updateCftUI);
+    updateCftUI();
+
+    function showFieldError(field: string, msg: string) {
+      const p = form?.querySelector<HTMLElement>(`[data-err="${field}"]`);
+      if (!p) return;
+      p.textContent = msg;
+      p.classList.toggle('hidden', !msg);
+    }
+
+    function updateWhatsAppLinks(ref: string, volCft: number | null) {
+      const wRaw = val('weight_input');
+      const weightKg = wRaw ? (weightUnit === 'tonnes' ? Number(wRaw) * 1000 : Number(wRaw)) : null;
+      const msg = [
+        `Transport Enquiry${ref ? ` (${ref})` : ''}`,
+        `Name: ${val('name')}`,
+        `Mobile: +91 ${val('mobile')}`,
+        `Pickup: ${val('pickup')}`,
+        `Delivery: ${val('delivery')}`,
+        `Vehicle: ${val('vehicle') || 'Let dispatch recommend'}`,
+        weightKg ? `Weight: ${weightKg} kg` : '',
+        volCft !== null ? `Est. Volume: ${volCft.toFixed(3).replace(/\.?0+$/, '')} CFT` : '',
+        val('cargo') ? `Cargo: ${val('cargo')}` : '',
+      ].filter(Boolean).join('\n');
+
+      form?.querySelectorAll<HTMLAnchorElement>('[data-quote-wa]').forEach((a) => {
+        const phone = a.dataset.quoteWa?.replace('+', '') || '';
+        a.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      });
+    }
+
+    async function submitLead() {
+      ['name', 'mobile', 'pickup', 'delivery', 'weight'].forEach((f) => showFieldError(f, ''));
+
+      const name = val('name');
+      const mobile = val('mobile').replace(/\s+/g, '');
+      const pickup = val('pickup');
+      const delivery = val('delivery');
+
+      let firstInvalid: HTMLElement | null = null;
+      if (name.length < 2 || name.length > 80) {
+        showFieldError('name', 'Enter a name between 2 and 80 characters.');
+        firstInvalid ||= el('name');
+      }
+      if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+        showFieldError('mobile', 'Enter a valid 10-digit Indian mobile number starting 6–9.');
+        firstInvalid ||= el('mobile');
+      }
+      if (!pickup || pickup.length > 120) {
+        showFieldError('pickup', 'Enter pickup city, state or PIN code.');
+        firstInvalid ||= el('pickup');
+      }
+      if (!delivery || delivery.length > 120) {
+        showFieldError('delivery', 'Enter delivery city, state or PIN code.');
+        firstInvalid ||= el('delivery');
+      }
+
+      const wRaw = val('weight_input');
+      let weightKg: number | null = null;
+      if (wRaw) {
+        const n = Number(wRaw);
+        const normalized = weightUnit === 'tonnes' ? n * 1000 : n;
+        if (!Number.isFinite(normalized) || normalized < 0.01 || normalized > 1_000_000) {
+          showFieldError('weight', 'Enter a valid weight between 0.01 and 1,000,000 kg.');
+          firstInvalid ||= el('weight_input');
+        } else {
+          weightKg = normalized;
+        }
+      }
+
+      let volValue: number | null = null;
+      try {
+        volValue = computeVolume();
+      } catch (err) {
+        statusBox.hidden = false;
+        statusText.textContent = (err as Error).message;
+        fallbackActions.hidden = true;
+        return;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const mode = modeInput.value;
+      const payload = {
+        name,
+        mobile,
+        pickup,
+        delivery,
+        vehicle: val('vehicle') || null,
+        cargo: val('cargo') || null,
+        weight_kg: weightKg,
+        volume:
+          mode === 'none'
+            ? null
+            : mode === 'total'
+              ? { mode: 'total', total_cft: Number(val('total_cft')) }
+              : {
+                  mode: 'dimensions',
+                  length: Number(val('length')),
+                  width: Number(val('width')),
+                  height: Number(val('height')),
+                  unit: val('unit'),
+                  quantity: Number(val('quantity')),
+                },
+        confirm_business_email: val('confirm_business_email'),
+      };
+
+      const sig = JSON.stringify(payload);
+      if (sig !== lastPayloadSig) {
+        lastPayloadSig = sig;
+        idempotencyKey = crypto.randomUUID();
+      }
+
+      submitBtn.disabled = true;
+      statusBox.hidden = false;
+      fallbackActions.hidden = true;
+      statusText.textContent = 'Sending your enquiry…';
+
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 10000);
+
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Idempotency-Key': idempotencyKey,
+          },
+          body: sig,
+          signal: controller.signal,
+        });
+
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || data.accepted !== true || typeof data.reference !== 'string') {
+          throw new Error('Backend unavailable');
+        }
+
+        statusText.textContent = `Enquiry saved. Reference: ${data.reference}. Our dispatch team will contact you shortly.`;
+        updateWhatsAppLinks(data.reference, volValue);
+        fallbackActions.hidden = false;
+      } catch {
+        statusText.textContent =
+          'We could not confirm your enquiry was saved (server API pending connection). Your entered details are preserved below — retry or send directly via WhatsApp / Phone:';
+        updateWhatsAppLinks('', volValue);
+        fallbackActions.hidden = false;
+      } finally {
+        window.clearTimeout(timer);
+        submitBtn.disabled = false;
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitLead();
+    });
+
+    retryBtn.addEventListener('click', () => submitLead());
+
+    // Listen for fleet / coverage prefill events without erasing typed inputs
+    window.addEventListener('nl:prefill-quote', (ev: Event) => {
+      const detail = (ev as CustomEvent<{ vehicle?: string; pickup?: string; delivery?: string }>).detail || {};
+      if (detail.vehicle !== undefined) (el('vehicle') as HTMLSelectElement).value = detail.vehicle;
+      if (detail.pickup) (el('pickup') as HTMLInputElement).value = detail.pickup;
+      if (detail.delivery) (el('delivery') as HTMLInputElement).value = detail.delivery;
+    });
+  }
+</script>

@@ -1,0 +1,311 @@
+---
+const clients = [
+  {
+    name: 'PHAB',
+    sub: 'A brand of Simpl Innovative Brands Pvt. Ltd.',
+    logo: '/assets/phab.webp',
+  },
+  {
+    name: 'Sapphire Foods India Ltd.',
+    sub: 'Enterprise QSR supply-chain partner',
+    logo: '/assets/sapphire.webp',
+  },
+  {
+    name: 'Middleby Celfrost',
+    sub: 'Middleby Celfrost Innovation Pvt. Ltd.',
+    logo: '/assets/middleby.webp',
+  },
+  {
+    name: 'RATIONAL',
+    sub: 'Commercial cooking systems',
+    logo: '/assets/rational.webp',
+  },
+  {
+    name: 'STEELKRAFT',
+    sub: 'Commercial Kitchen Solutions',
+    logo: '/assets/steelkraft.webp',
+  },
+  {
+    name: 'Pharmacare',
+    sub: 'Pharmacare Logistics Pvt. Ltd.',
+    logo: '/assets/pharmacare.webp',
+  },
+];
+---
+
+<section
+  id="clients"
+  class="relative z-20 w-full bg-[#0B1623] py-20 text-white sm:py-24 lg:py-28"
+  aria-labelledby="clients-heading"
+>
+  <div class="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
+    <!-- Centered Editorial Header matching reference 02-trusted-clients.webp -->
+    <div class="mx-auto max-w-[660px] text-center">
+      <p class="font-display text-[0.82rem] font-bold tracking-[0.18em] uppercase text-orange">
+        Our Clients
+      </p>
+      <h2
+        id="clients-heading"
+        class="font-display mt-2 text-[clamp(2.5rem,5vw,3.9rem)] leading-[0.98] font-extrabold tracking-[-0.015em] text-white"
+      >
+        Trusted by Leading Businesses
+      </h2>
+      <div class="mx-auto mt-4 h-[3px] w-12 rounded-full bg-orange" aria-hidden="true"></div>
+      <p class="mt-4 text-[0.98rem] text-slate-muted">
+        Building long-term partnerships through reliable logistics since 2012.
+      </p>
+    </div>
+
+    <!-- 3x2 White Logo Tiles on Desktop, 2-col Tablet, 1-col Mobile -->
+    <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" data-clients-grid>
+      {clients.map((client) => (
+        <div class="client-card-perspective">
+          <article class="client-card relative flex flex-col overflow-hidden rounded-[14px] bg-white text-navy shadow-[0_16px_40px_rgba(6,13,22,0.35)]">
+            <!-- Cursor-following orange radial glow -->
+            <div class="client-glow pointer-events-none absolute inset-0 z-20" aria-hidden="true"></div>
+
+            <!-- Logo stage with crisp L-shaped focus corners -->
+            <div class="relative z-10 flex h-[124px] items-center justify-center px-8 py-5">
+              <span class="client-corner client-corner-tl" aria-hidden="true"></span>
+              <span class="client-corner client-corner-tr" aria-hidden="true"></span>
+              <span class="client-corner client-corner-bl" aria-hidden="true"></span>
+              <span class="client-corner client-corner-br" aria-hidden="true"></span>
+
+              <img
+                src={client.logo}
+                alt={client.name}
+                width="240"
+                height="96"
+                loading="lazy"
+                decoding="async"
+                class="client-logo max-h-[80px] w-auto max-w-[200px] object-contain"
+              />
+            </div>
+
+            <div class="relative z-10 border-t border-navy/8 bg-[#FAFCFF] px-6 py-4 text-center">
+              <div class="client-bar mx-auto mb-2 h-[2px] w-6 bg-orange" aria-hidden="true"></div>
+              <p class="text-[0.94rem] font-bold text-navy">{client.name}</p>
+              <p class="mt-0.5 text-[0.76rem] text-slate-copy">{client.sub}</p>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-8 text-center text-[0.74rem] text-slate-muted/85">
+      All logos and trademarks belong to their respective owners.
+    </p>
+  </div>
+</section>
+
+<style>
+  .client-card-perspective {
+    perspective: 900px;
+  }
+
+  .client-card {
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+    border: 1px solid rgba(11, 22, 35, 0.06);
+    transition:
+      transform 320ms var(--ease-premium),
+      box-shadow 320ms var(--ease-premium),
+      border-color 320ms var(--ease-premium);
+    will-change: transform;
+  }
+
+  .client-glow {
+    opacity: 0;
+    background: radial-gradient(
+      260px circle at var(--glow-x) var(--glow-y),
+      rgba(245, 130, 31, 0.12),
+      transparent 72%
+    );
+    transition: opacity 300ms var(--ease-premium);
+  }
+
+  .client-logo {
+    transition: transform 320ms var(--ease-premium);
+    will-change: transform;
+  }
+
+  /* 24px wide base bar; scaleX(2.6667) widens visually to 64px without layout shift */
+  .client-bar {
+    transform: scaleX(1);
+    transform-origin: center;
+    transition: transform 320ms var(--ease-premium);
+    will-change: transform;
+  }
+
+  /* Clean L-shaped focus frame corners inside the logo area */
+  .client-corner {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(11, 22, 35, 0.18);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+    transition:
+      transform 300ms var(--ease-premium),
+      border-color 300ms var(--ease-premium);
+  }
+
+  .client-corner-tl {
+    top: 14px;
+    left: 16px;
+    border-top-width: 1.5px;
+    border-left-width: 1.5px;
+  }
+
+  .client-corner-tr {
+    top: 14px;
+    right: 16px;
+    border-top-width: 1.5px;
+    border-right-width: 1.5px;
+  }
+
+  .client-corner-bl {
+    bottom: 14px;
+    left: 16px;
+    border-bottom-width: 1.5px;
+    border-left-width: 1.5px;
+  }
+
+  .client-corner-br {
+    bottom: 14px;
+    right: 16px;
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .client-card:hover {
+      transform: translateY(-8px) scale(1.03) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      border-color: rgba(245, 130, 31, 0.72);
+      box-shadow: 0 28px 60px rgba(6, 13, 22, 0.56);
+    }
+
+    .client-card:hover .client-glow {
+      opacity: 1;
+    }
+
+    .client-card:hover .client-logo {
+      transform: scale(1.08);
+    }
+
+    .client-card:hover .client-bar {
+      transform: scaleX(2.6667);
+    }
+
+    .client-card:hover .client-corner {
+      border-color: #f5821f;
+    }
+
+    .client-card:hover .client-corner-tl {
+      transform: translate(-3px, -3px);
+    }
+
+    .client-card:hover .client-corner-tr {
+      transform: translate(3px, -3px);
+    }
+
+    .client-card:hover .client-corner-bl {
+      transform: translate(-3px, 3px);
+    }
+
+    .client-card:hover .client-corner-br {
+      transform: translate(3px, 3px);
+    }
+  }
+
+  /* Gentle press feedback on touch screens */
+  @media (hover: none), (pointer: coarse) {
+    .client-card:active {
+      transform: scale(0.98);
+      border-color: rgba(245, 130, 31, 0.55);
+    }
+  }
+
+  /* Respect reduced motion: keep border and shadow refinement only */
+  @media (prefers-reduced-motion: reduce) {
+    .client-card,
+    .client-glow,
+    .client-logo,
+    .client-bar,
+    .client-corner {
+      transition: border-color 250ms ease, box-shadow 250ms ease !important;
+    }
+
+    .client-card:hover,
+    .client-card:active,
+    .client-card:hover .client-logo,
+    .client-card:hover .client-bar,
+    .client-card:hover .client-corner {
+      transform: none !important;
+    }
+
+    .client-card:hover .client-glow {
+      opacity: 0 !important;
+    }
+  }
+</style>
+
+<script>
+  function initClientCards() {
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canHover || reduced) return;
+
+    document.querySelectorAll<HTMLElement>('.client-card').forEach((card) => {
+      if (card.dataset.hoverBound === '1') return;
+      card.dataset.hoverBound = '1';
+
+      let rafId = 0;
+      let nextX = 50;
+      let nextY = 50;
+      let nextTiltX = 0;
+      let nextTiltY = 0;
+
+      const applyFrame = () => {
+        rafId = 0;
+        card.style.setProperty('--glow-x', `${nextX.toFixed(2)}%`);
+        card.style.setProperty('--glow-y', `${nextY.toFixed(2)}%`);
+        card.style.setProperty('--tilt-x', `${nextTiltX.toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${nextTiltY.toFixed(2)}deg`);
+      };
+
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+
+        nextX = px * 100;
+        nextY = py * 100;
+        nextTiltX = (0.5 - py) * 10; // ±5 deg vertical tilt toward pointer
+        nextTiltY = (px - 0.5) * 10; // ±5 deg horizontal tilt toward pointer
+
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(applyFrame);
+        }
+      });
+
+      card.addEventListener('pointerleave', () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+      });
+    });
+  }
+
+  initClientCards();
+  document.addEventListener('astro:page-load', initClientCards);
+</script>

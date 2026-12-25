@@ -1,0 +1,205 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section
+  id="fleet"
+  class="relative z-20 w-full bg-surface py-20 text-navy sm:py-24 lg:py-28"
+  aria-labelledby="fleet-heading"
+>
+  <div class="mx-auto w-full max-w-[1640px] px-5 sm:px-8 lg:px-10">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <div class="mb-4 flex items-center gap-3">
+          <span class="font-display text-sm font-bold tracking-[0.18em] uppercase text-orange">03</span>
+          <span class="h-[1px] w-10 bg-navy/20" aria-hidden="true"></span>
+          <span class="text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-slate-copy">
+            MH-04 Fleet Selector
+          </span>
+        </div>
+
+        <h2 id="fleet-heading" class="intro-headline text-navy">
+          Six vehicle classes.
+          <span class="block text-orange">One owned fleet.</span>
+        </h2>
+      </div>
+
+      <p class="max-w-[44ch] text-[0.96rem] leading-relaxed text-slate-copy">
+        Select a vehicle class to preview configuration details. Confirm exact payload, internal dimensions, and availability with dispatch.
+      </p>
+    </div>
+
+    <!-- Accessible Six-Vehicle Tab Bar -->
+    <div
+      role="tablist"
+      aria-label="Select vehicle type"
+      class="mt-10 flex flex-wrap gap-2 border-b border-navy/12 pb-4"
+    >
+      {SITE.fleet.map((vehicle, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`fleet-tab-${vehicle.id}`}
+          aria-controls={`fleet-panel-${vehicle.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          tabindex={idx === 0 ? '0' : '-1'}
+          data-fleet-tab={vehicle.id}
+          class="fleet-tab min-h-[48px] cursor-pointer rounded-full px-5 font-display text-[1.05rem] font-bold tracking-[0.06em] uppercase transition-colors"
+        >
+          {vehicle.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Automotive-style Stage Panels (progressive enhancement: all visible without JS) -->
+    <div class="mt-8">
+      {SITE.fleet.map((vehicle, idx) => (
+        <div
+          role="tabpanel"
+          id={`fleet-panel-${vehicle.id}`}
+          aria-labelledby={`fleet-tab-${vehicle.id}`}
+          data-fleet-panel={vehicle.id}
+          hidden={idx !== 0}
+          class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
+        >
+          <div class="overflow-hidden rounded-[22px] bg-navy lg:col-span-7 lg:rounded-[28px]">
+            <img
+              src={vehicle.image}
+              alt={`${vehicle.name} — Nitin Logistics fleet`}
+              width="1200"
+              height="750"
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+
+          <div class="flex flex-col justify-center lg:col-span-5">
+            <span class="font-display text-[0.8rem] font-bold tracking-[0.18em] uppercase text-orange">
+              {vehicle.label} Class
+            </span>
+            <h3 class="font-display mt-2 text-[2.4rem] leading-[0.95] font-extrabold uppercase text-navy sm:text-[3rem]">
+              {vehicle.name}
+            </h3>
+            <p class="mt-4 max-w-[46ch] text-[1rem] leading-relaxed text-slate-copy">
+              {vehicle.summary}
+            </p>
+
+            <dl class="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-navy/12 pt-6">
+              {vehicle.specs.dimensions && (
+                <div>
+                  <dt class="text-[0.7rem] font-bold tracking-[0.14em] uppercase text-slate-copy">
+                    Internal L×W×H
+                  </dt>
+                  <dd class="mt-1 font-display text-[1.18rem] font-bold text-navy">
+                    {vehicle.specs.dimensions}
+                  </dd>
+                </div>
+              )}
+              {vehicle.specs.payload && (
+                <div>
+                  <dt class="text-[0.7rem] font-bold tracking-[0.14em] uppercase text-slate-copy">
+                    Payload Capacity
+                  </dt>
+                  <dd class="mt-1 font-display text-[1.18rem] font-bold text-navy">
+                    {vehicle.specs.payload}
+                  </dd>
+                </div>
+              )}
+              <div>
+                <dt class="text-[0.7rem] font-bold tracking-[0.14em] uppercase text-slate-copy">
+                  Body Type
+                </dt>
+                <dd class="mt-1 font-display text-[1.18rem] font-bold text-navy">
+                  {vehicle.specs.body}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-[0.7rem] font-bold tracking-[0.14em] uppercase text-slate-copy">
+                  Typical Use
+                </dt>
+                <dd class="mt-1 font-display text-[1.18rem] font-bold text-navy">
+                  {vehicle.specs.bestFor}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#quote"
+                data-quote-vehicle={vehicle.id}
+                class="btn-primary"
+              >
+                <span>Quote This Vehicle</span>
+                <svg class="btn-arrow h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fleet-tab {
+    background-color: transparent;
+    color: var(--color-navy);
+    box-shadow: inset 0 0 0 1px rgba(11, 22, 35, 0.16);
+  }
+
+  .fleet-tab:hover {
+    background-color: rgba(11, 22, 35, 0.06);
+  }
+
+  .fleet-tab[aria-selected='true'] {
+    background-color: var(--color-navy);
+    color: #ffffff;
+    box-shadow: none;
+  }
+</style>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-fleet-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-fleet-panel]'));
+
+  function selectVehicle(targetId: string, focusTab = false) {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.fleetTab === targetId;
+      tab.setAttribute('aria-selected', String(active));
+      tab.setAttribute('tabindex', active ? '0' : '-1');
+      if (active && focusTab) tab.focus();
+    });
+
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.fleetPanel !== targetId;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.fleetTab) selectVehicle(tab.dataset.fleetTab);
+    });
+
+    tab.addEventListener('keydown', (e) => {
+      let nextIndex = -1;
+      if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') nextIndex = 0;
+      if (e.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex !== -1) {
+        e.preventDefault();
+        const nextId = tabs[nextIndex].dataset.fleetTab;
+        if (nextId) selectVehicle(nextId, true);
+      }
+    });
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-quote-vehicle]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const vehicle = link.dataset.quoteVehicle || '';
+      window.dispatchEvent(new CustomEvent('nl:prefill-quote', { detail: { vehicle } }));
+    });
+  });
+</script>

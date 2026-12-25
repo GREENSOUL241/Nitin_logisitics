@@ -382,3 +382,35 @@ if (!prefersReducedMotion) {
 
   window.addEventListener('pagehide', () => ctx.revert(), { once: true });
 }
+
+// B6: Preserve hash target scroll position on initial page load / reload
+if (window.location.hash) {
+  const hashTarget = document.querySelector(window.location.hash);
+  if (hashTarget) {
+    window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      hashTarget.scrollIntoView({ behavior: 'auto' });
+    });
+  }
+}
+
+// F4: Lightweight enquiry tracking for Call, WhatsApp & Quote actions
+function trackEnquiry(eventName: string, meta?: Record<string, string>) {
+  const w = window as Window & { dataLayer?: Array<Record<string, unknown>> };
+  if (Array.isArray(w.dataLayer)) {
+    w.dataLayer.push({ event: eventName, ...meta });
+  }
+  window.dispatchEvent(new CustomEvent('nl:track', { detail: { event: eventName, ...meta } }));
+}
+
+document.addEventListener('click', (e) => {
+  const anchor = (e.target as HTMLElement | null)?.closest('a');
+  if (!anchor) return;
+  const href = anchor.getAttribute('href') || '';
+  if (href.startsWith('tel:')) trackEnquiry('call_tap', { target: href.slice(4) });
+  else if (href.includes('wa.me/')) trackEnquiry('whatsapp_tap');
+});
+
+document.getElementById('quote-form')?.addEventListener('submit', () => {
+  trackEnquiry('quote_submit');
+});

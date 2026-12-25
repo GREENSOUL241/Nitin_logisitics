@@ -8,27 +8,21 @@ import { SITE } from '../data/site';
   aria-label="Primary navigation"
 >
   <div class="mx-auto flex max-w-[1640px] items-start justify-between gap-3">
-    <!-- Module 1: Independent Brand Identity Capsule -->
+    <!-- Module 1: Official Nitin Logistics Brand Logo Capsule -->
     <a
       href="#top"
       data-nav-module
-      class="nav-module pointer-events-auto flex items-center gap-3 rounded-full py-2 pl-2.5 pr-5 text-white hover:scale-[1.015]"
+      class="nav-module pointer-events-auto flex items-center rounded-full bg-[#0B1623]/95 py-1.5 px-4 hover:scale-[1.015]"
       aria-label="Nitin Logistics Home"
     >
-      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange text-navy shadow-inner">
-        <svg viewBox="0 0 32 32" class="h-5 w-5" fill="none" aria-hidden="true">
-          <path d="M5 24V8h4.5l9 11.2V8H23v16h-4.5l-9-11.2V24H5Z" fill="currentColor" />
-          <path d="M25.5 8H29v16h-3.5V8Z" fill="#FFFFFF" />
-        </svg>
-      </span>
-      <span class="flex flex-col leading-none">
-        <span class="font-display text-[1.18rem] font-extrabold tracking-[0.06em] uppercase text-white">
-          Nitin <span class="text-orange">Logistics</span>
-        </span>
-        <span class="mt-0.5 text-[0.62rem] font-medium tracking-[0.16em] uppercase text-slate-muted">
-          Est. 2012 · Bhiwandi
-        </span>
-      </span>
+      <img
+        src="/assets/nitin-logo.webp"
+        alt="Nitin Logistics"
+        width="262"
+        height="90"
+        decoding="async"
+        class="h-11 w-auto object-contain sm:h-12 md:h-[52px]"
+      />
     </a>
 
     <!-- Module 2: Independent Center Navigation Links (Desktop) -->
@@ -37,20 +31,24 @@ import { SITE } from '../data/site';
       class="nav-module pointer-events-auto hidden items-center gap-7 rounded-full px-7 py-3.5 lg:flex"
       aria-label="Section links"
     >
-      {SITE.navLinks.map((item) => (
-        <a
-          href={item.href}
-          class="nav-link flex items-center gap-1.5 text-[0.76rem] font-semibold tracking-[0.1em] uppercase text-white/88 hover:text-white"
-        >
-          <span>{item.label}</span>
-          {'phaseTag' in item && item.phaseTag && (
-            <span class="sr-only"> (coming in {item.phaseTag})</span>
-          )}
-        </a>
-      ))}
+      <a href="#company-intro" class="nav-link text-[0.76rem] font-semibold tracking-[0.1em] uppercase text-white/88 hover:text-white">
+        Overview
+      </a>
+      <a href="#services" class="nav-link text-[0.76rem] font-semibold tracking-[0.1em] uppercase text-white/88 hover:text-white">
+        Services
+      </a>
+      <a href="#fleet" class="nav-link text-[0.76rem] font-semibold tracking-[0.1em] uppercase text-white/88 hover:text-white">
+        Fleet
+      </a>
+      <a href="#coverage" class="nav-link text-[0.76rem] font-semibold tracking-[0.1em] uppercase text-white/88 hover:text-white">
+        Coverage
+      </a>
+      <a href="#clients" class="nav-link text-[0.76rem] font-semibold tracking-[0.1em] uppercase text-white/88 hover:text-white">
+        Clients
+      </a>
     </nav>
 
-    <!-- Module 3: Independent Dispatch Actions Capsule -->
+    <!-- Module 3: Independent Dispatch & Quote Actions Capsule -->
     <div class="pointer-events-auto relative flex flex-col items-end gap-2">
       <div
         data-nav-module
@@ -69,7 +67,7 @@ import { SITE } from '../data/site';
         </button>
 
         <a
-          href="#company-intro"
+          href="#quote"
           id="nav-quote-cta"
           class="flex h-10 items-center gap-2 rounded-full bg-orange px-4 text-[0.74rem] font-extrabold tracking-[0.07em] uppercase text-navy transition-all duration-300 hover:bg-white hover:text-navy sm:px-5"
         >
@@ -80,7 +78,7 @@ import { SITE } from '../data/site';
         </a>
       </div>
 
-      <!-- Multi-number Dispatch Popover (PRD §5.1: all 3 numbers) -->
+      <!-- Multi-number Dispatch Popover (PRD §5.1 / v4.1: all 3 numbers co-equal) -->
       <div
         id="dispatch-popover"
         data-open="false"
@@ -132,6 +130,7 @@ import { SITE } from '../data/site';
                   href={phone.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-dispatch-wa-base={phone.whatsapp}
                   class="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366]/18 text-[#5ef094] transition-colors hover:bg-[#25D366] hover:text-navy"
                   aria-label={`WhatsApp ${phone.label} at ${phone.display}`}
                 >
@@ -148,10 +147,10 @@ import { SITE } from '../data/site';
   </div>
 </header>
 
-<!-- Fixed Mobile Quick-Action Bar (PRD §5.1) -->
+<!-- Fixed Mobile Quick-Action Bar (PRD §5.1 / F2) -->
 <nav
   aria-label="Quick contact actions"
-  class="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-1.5 rounded-full p-1.5 nav-module md:hidden"
+  class="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex items-center justify-between gap-1.5 rounded-full p-1.5 nav-module md:hidden"
 >
   <button
     type="button"
@@ -172,7 +171,7 @@ import { SITE } from '../data/site';
     <span>WhatsApp</span>
   </button>
   <a
-    href="#company-intro"
+    href="#quote"
     class="flex h-12 flex-1 items-center justify-center rounded-full bg-orange text-[0.75rem] font-extrabold uppercase tracking-[0.07em] text-navy"
   >
     Quote

@@ -1,0 +1,84 @@
+---
+const steps = [
+  { num: '01', title: 'Enquiry', desc: 'Share pickup, delivery, and optional cargo dimensions.' },
+  { num: '02', title: 'Quotation', desc: 'Dispatch reviews route & shares a clear tariff.' },
+  { num: '03', title: 'Vehicle Assigned', desc: 'Dedicated MH-04 vehicle allocated to your load.' },
+  { num: '04', title: 'Pickup', desc: 'Scheduled loading and documentation at origin.' },
+  { num: '05', title: 'Delivery', desc: 'Direct highway linehaul to destination point.' },
+];
+
+const faqs = [
+  {
+    q: 'How do I request a freight quote?',
+    a: 'Use the Route & Load Enquiry form above with your name, mobile number, pickup, and delivery locations, or call any of our three direct dispatch lines.',
+  },
+  {
+    q: 'Does state coverage guarantee immediate vehicle availability?',
+    a: 'No. Standard coverage shows the 21 states and UTs we regularly serve. Our dispatch desk confirms exact lane schedules and vehicle availability for your date.',
+  },
+  {
+    q: 'Do I need cargo dimensions or CFT to submit an enquiry?',
+    a: 'No. CFT and load weight are optional. Enter only your required route and contact details if you prefer dispatch to advise.',
+  },
+];
+---
+
+<section
+  id="process"
+  class="relative z-20 w-full bg-surface py-20 text-navy sm:py-24"
+  aria-labelledby="process-heading"
+>
+  <div class="mx-auto w-full max-w-[1640px] px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="font-display text-sm font-bold tracking-[0.18em] uppercase text-orange">05</span>
+          <span class="h-[1px] w-10 bg-navy/20" aria-hidden="true"></span>
+          <span class="text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-slate-copy">
+            Dispatch Process
+          </span>
+        </div>
+
+        <h2 id="process-heading" class="intro-headline text-navy">
+          From enquiry
+          <span class="block text-orange">to delivery.</span>
+        </h2>
+
+        <ol class="mt-8 space-y-4">
+          {steps.map((s) => (
+            <li class="flex items-start gap-4 border-b border-navy/10 pb-4 last:border-b-0">
+              <span class="font-display text-[1.5rem] leading-none font-extrabold text-orange">
+                {s.num}
+              </span>
+              <div>
+                <h3 class="font-display text-[1.35rem] leading-none font-bold uppercase text-navy">
+                  {s.title}
+                </h3>
+                <p class="mt-1 text-[0.92rem] text-slate-copy">{s.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="lg:col-span-6 lg:pt-8">
+        <h3 class="font-display text-[2rem] font-extrabold uppercase text-navy">
+          Frequently Asked Questions
+        </h3>
+        <div class="mt-6 divide-y divide-navy/12 border-y border-navy/12">
+          {faqs.map((item) => (
+            <details class="group py-4">
+              <summary class="flex min-h-[44px] cursor-pointer items-center justify-between gap-4 font-semibold text-navy transition-colors hover:text-orange">
+                <span>{item.q}</span>
+                <span class="font-display text-xl text-orange transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-2.5 pr-6 text-[0.94rem] leading-relaxed text-slate-copy">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

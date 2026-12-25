@@ -1,0 +1,120 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section
+  id="services"
+  class="relative z-20 w-full bg-navy py-20 text-white sm:py-24 lg:py-28"
+  aria-labelledby="services-heading"
+>
+  <div class="mx-auto w-full max-w-[1640px] px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Sticky Left Editorial Column (unpinned naturally on mobile / reduced-motion) -->
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-28">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="font-display text-sm font-bold tracking-[0.18em] uppercase text-orange">02</span>
+            <span class="h-[1px] w-10 bg-white/25" aria-hidden="true"></span>
+            <span class="text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-slate-muted">
+              Transport Services
+            </span>
+          </div>
+
+          <h2 id="services-heading" class="intro-headline text-white">
+            Built for Indian
+            <span class="block text-orange">road freight.</span>
+          </h2>
+
+          <p class="mt-5 max-w-[42ch] text-[1rem] leading-relaxed text-slate-muted sm:text-[1.06rem]">
+            Five core logistics services coordinated directly from our Bhiwandi hub across 21 covered states and union territories.
+          </p>
+
+          <div class="mt-8 overflow-hidden rounded-[20px] bg-navy-deep lg:rounded-[24px]">
+            <img
+              src="/assets/fleet-wide.webp"
+              alt="Nitin Logistics commercial freight fleet lined up for highway dispatch"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              class="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a href="#quote" class="btn-primary">
+              <span>Request a Quote</span>
+              <svg class="btn-arrow h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered Overlapping Numbered Service Panels -->
+      <div class="flex flex-col gap-6 lg:col-span-7 lg:gap-8">
+        {SITE.services.map((service, idx) => (
+          <article
+            class="service-panel overflow-hidden rounded-[20px] bg-white text-navy shadow-[0_18px_48px_rgba(6,13,22,0.34)] lg:rounded-[26px]"
+            style={`--stack-offset: ${idx};`}
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12">
+              <div class="relative overflow-hidden bg-navy-soft md:col-span-5">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  width="640"
+                  height="420"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full min-h-[200px] w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
+                />
+                <span class="font-display absolute top-3 left-3 rounded-full bg-navy/85 px-3 py-1 text-[0.78rem] font-bold tracking-[0.14em] text-orange">
+                  {service.num}
+                </span>
+              </div>
+
+              <div class="flex flex-col justify-between p-6 sm:p-7 md:col-span-7 lg:p-8">
+                <div>
+                  <h3 class="font-display text-[1.9rem] leading-none font-extrabold uppercase tracking-[-0.01em] text-navy sm:text-[2.2rem]">
+                    {service.title}
+                  </h3>
+                  <p class="mt-3 text-[0.96rem] leading-relaxed text-slate-copy">
+                    {service.summary}
+                  </p>
+                  <p class="mt-4 text-[0.78rem] font-medium text-slate-copy/90">
+                    <strong class="font-semibold uppercase tracking-[0.06em] text-navy">Typical cargo:</strong>{' '}
+                    {service.cargo}
+                  </p>
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center gap-4 border-t border-navy/10 pt-5">
+                  <a
+                    href="#quote"
+                    class="inline-flex min-h-[44px] items-center gap-2 text-[0.78rem] font-bold tracking-[0.1em] uppercase text-navy transition-colors hover:text-orange"
+                  >
+                    <span>Get a Quote for {service.title}</span>
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .service-panel {
+      position: sticky;
+      top: calc(7rem + var(--stack-offset, 0) * 1.15rem);
+      z-index: calc(1 + var(--stack-offset, 0));
+    }
+  }
+</style>

@@ -1,0 +1,479 @@
+---
+import mapRegions from '../data/india-map.json';
+import { SITE } from '../data/site';
+
+const statusLabels: Record<string, string> = {
+  on: 'Covered',
+  off: 'Outside standard coverage',
+  ask: 'Contact dispatch to confirm',
+};
+
+const regions = [...mapRegions]
+  .map((r) => ({ name: r.n, status: r.s }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<section
+  id="coverage"
+  class="relative z-20 w-full bg-navy py-20 text-white sm:py-24 lg:py-28"
+  aria-labelledby="coverage-heading"
+>
+  <div class="mx-auto w-full max-w-[1640px] px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
+      <!-- Left: Dual-End Coverage Checker Form -->
+      <div class="lg:col-span-5">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="font-display text-sm font-bold tracking-[0.18em] uppercase text-orange">04</span>
+          <span class="h-[1px] w-10 bg-white/25" aria-hidden="true"></span>
+          <span class="text-[0.72rem] font-semibold tracking-[0.18em] uppercase text-slate-muted">
+            Coverage &amp; Lanes
+          </span>
+        </div>
+
+        <h2 id="coverage-heading" class="intro-headline text-white">
+          Rooted in Bhiwandi.
+          <span class="block text-orange">Connected across India.</span>
+        </h2>
+
+        <p class="mt-4 max-w-[46ch] text-[0.98rem] leading-relaxed text-slate-muted">
+          Check standard operating coverage between pickup and destination states across 21 covered states and UTs. Exact lane availability is confirmed by dispatch.
+        </p>
+
+        <form id="coverage-form" data-coverage-form class="mt-8 rounded-[20px] border border-white/12 bg-[#111F2C]/90 p-5 sm:p-6">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="cov-origin" class="mb-1.5 block text-[0.78rem] font-semibold text-white/90">
+                Origin State / UT <span class="text-orange">*</span>
+              </label>
+              <select id="cov-origin" name="origin" required class="cov-input">
+                {regions.map((r) => (
+                  <option value={r.name} data-status={r.status} selected={r.name === 'Maharashtra'}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="cov-origin-city" class="mb-1.5 block text-[0.78rem] font-semibold text-white/90">
+                Origin City <span class="font-normal text-slate-muted">(optional)</span>
+              </label>
+              <input
+                id="cov-origin-city"
+                name="originCity"
+                type="text"
+                maxlength="120"
+                value="Bhiwandi"
+                placeholder="e.g. Bhiwandi"
+                class="cov-input"
+              />
+            </div>
+
+            <div>
+              <label for="cov-dest" class="mb-1.5 block text-[0.78rem] font-semibold text-white/90">
+                Destination State / UT <span class="text-orange">*</span>
+              </label>
+              <select id="cov-dest" name="destination" required class="cov-input">
+                <option value="">Select destination</option>
+                {regions.map((r) => (
+                  <option value={r.name} data-status={r.status}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="cov-dest-city" class="mb-1.5 block text-[0.78rem] font-semibold text-white/90">
+                Destination City <span class="font-normal text-slate-muted">(optional)</span>
+              </label>
+              <input
+                id="cov-dest-city"
+                name="destinationCity"
+                type="text"
+                maxlength="120"
+                placeholder="e.g. Pune"
+                class="cov-input"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="cov-vehicle" class="mb-1.5 block text-[0.78rem] font-semibold text-white/90">
+                Preferred Vehicle <span class="font-normal text-slate-muted">(optional)</span>
+              </label>
+              <select id="cov-vehicle" name="vehicle" class="cov-input">
+                <option value="">Let dispatch recommend</option>
+                {SITE.fleet.map((v) => (
+                  <option value={v.id}>{v.name}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="mt-5 flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange px-5 text-[0.84rem] font-extrabold tracking-[0.06em] uppercase text-navy transition-colors hover:bg-orange-hover"
+          >
+            <span>Check Coverage</span>
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <!-- Result Banner -->
+          <div class="mt-4 rounded-xl border border-white/12 bg-[#0B1623] p-4">
+            <p id="coverage-result" role="status" class="text-[0.92rem] font-semibold text-white">
+              Select a destination state or click any region on the map to check coverage.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <a
+                href="#quote"
+                id="coverage-quote-btn"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-white/10 px-4 text-[0.76rem] font-bold tracking-[0.08em] uppercase text-white transition-colors hover:bg-orange hover:text-navy"
+              >
+                <span>Quote This Route</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                data-open-dispatch
+                class="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-white/20 px-4 text-[0.76rem] font-bold tracking-[0.08em] uppercase text-white transition-colors hover:border-orange hover:text-orange"
+              >
+                <span>Call / WhatsApp Dispatch</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Accessible Complete List of All 36 States & UTs -->
+        <details class="mt-5 rounded-xl border border-white/12 bg-[#111F2C]/60 px-4 py-3 text-[0.86rem]">
+          <summary class="cursor-pointer font-semibold text-white/92 hover:text-orange">
+            View all 36 states &amp; union territories list
+          </summary>
+          <ul class="mt-3 grid grid-cols-1 gap-x-4 gap-y-1.5 border-t border-white/10 pt-3 sm:grid-cols-2">
+            {regions.map((r) => (
+              <li class="flex items-center justify-between gap-2 text-[0.8rem]">
+                <span class="text-white/90">{r.name}</span>
+                <span
+                  class={
+                    r.status === 'on'
+                      ? 'text-orange font-semibold'
+                      : r.status === 'ask'
+                        ? 'text-white/75 underline decoration-dotted'
+                        : 'text-slate-muted'
+                  }
+                >
+                  {statusLabels[r.status]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+
+      <!-- Right: Interactive India SVG Map -->
+      <div class="lg:col-span-7">
+        <div class="rounded-[24px] border border-white/12 bg-[#060D16] p-4 sm:p-6 lg:p-8">
+          <!-- Map Controls & Live Inspection Header -->
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <p class="text-[0.7rem] font-bold tracking-[0.14em] uppercase text-slate-muted">
+                Active Region Inspection
+              </p>
+              <p id="map-inspect-label" class="font-display mt-0.5 text-[1.4rem] font-bold text-white">
+                Maharashtra — Covered (Hub: Bhiwandi)
+              </p>
+            </div>
+
+            <!-- Explicit Map Click Target Toggle (Origin vs Destination) -->
+            <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#111F2C] p-1">
+              <span class="px-2 text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-slate-muted">
+                Map tap sets:
+              </span>
+              <button
+                type="button"
+                data-map-target="destination"
+                aria-pressed="true"
+                class="map-target-btn min-h-[36px] cursor-pointer rounded-lg bg-orange px-3 text-[0.74rem] font-bold uppercase text-navy"
+              >
+                Destination
+              </button>
+              <button
+                type="button"
+                data-map-target="origin"
+                aria-pressed="false"
+                class="map-target-btn min-h-[36px] cursor-pointer rounded-lg px-3 text-[0.74rem] font-semibold uppercase text-slate-muted hover:text-white"
+              >
+                Origin
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Interactive India SVG Map -->
+          <div class="relative mx-auto max-w-[560px]">
+            <svg
+              id="india-coverage-svg"
+              viewBox="0 0 560 630"
+              class="h-auto w-full select-none"
+              role="group"
+              aria-label="Interactive India state and union territory coverage map"
+            >
+              {mapRegions.map((region) => (
+                <path
+                  d={region.d}
+                  data-region={region.n}
+                  data-status={region.s}
+                  class={`map-region map-${region.s}${region.n === 'Maharashtra' ? ' is-origin' : ''}`}
+                  role="button"
+                  tabindex="0"
+                  aria-label={`${region.n}: ${statusLabels[region.s]}`}
+                >
+                  <title>{`${region.n} — ${statusLabels[region.s]}`}</title>
+                </path>
+              ))}
+
+              <!-- Verified Bhiwandi Hub Anchor -->
+              <g class="pointer-events-none" aria-hidden="true">
+                <circle cx="96" cy="347" r="9" fill="#0B1623" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="96" cy="347" r="4" fill="#F5821F" />
+                <text
+                  x="110"
+                  y="351"
+                  fill="#FFFFFF"
+                  font-size="11"
+                  font-weight="700"
+                  font-family="Inter, sans-serif"
+                  letter-spacing="0.06em"
+                >
+                  BHIWANDI HUB
+                </text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Legend (Color + Text Distinction) -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-[0.76rem]">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="inline-flex items-center gap-2 text-white/90">
+                <span class="h-3 w-3 rounded-sm bg-[#E07A2E]"></span>
+                Covered (21)
+              </span>
+              <span class="inline-flex items-center gap-2 text-white/90">
+                <span class="h-3 w-3 rounded-sm bg-[#3B4C5E]"></span>
+                Outside Standard (12)
+              </span>
+              <span class="inline-flex items-center gap-2 text-white/90">
+                <span class="h-3 w-3 rounded-sm border border-dashed border-[#FDBA74] bg-[#8E572C]"></span>
+                Confirm Dispatch (3)
+              </span>
+              <span class="inline-flex items-center gap-2 text-white/90">
+                <span class="h-3 w-3 rounded-sm bg-[#F5821F] ring-2 ring-white"></span>
+                Selected Route
+              </span>
+            </div>
+            <p class="text-[0.72rem] text-slate-muted">
+              Standard coverage map across 36 states &amp; UTs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cov-input {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: #0B1623;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+    color: #ffffff;
+  }
+
+  .cov-input:focus {
+    outline: none;
+    border-color: #F5821F;
+  }
+
+  .map-region {
+    stroke: #060D16;
+    stroke-width: 1.1;
+    cursor: pointer;
+    transition: fill 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
+  }
+
+  .map-on {
+    fill: #D97A34;
+  }
+
+  .map-off {
+    fill: #354454;
+  }
+
+  .map-ask {
+    fill: #8E5B31;
+    stroke-dasharray: 2.5 1.5;
+  }
+
+  .map-region:hover,
+  .map-region:focus-visible {
+    fill: #FFA454;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    outline: none;
+  }
+
+  .map-region.is-origin {
+    fill: #FFFFFF;
+    stroke: #F5821F;
+    stroke-width: 2.2;
+  }
+
+  .map-region.is-dest {
+    fill: #F5821F;
+    stroke: #FFFFFF;
+    stroke-width: 2.4;
+  }
+</style>
+
+<script>
+  import { coverage } from '../lib/enquiry.mjs';
+
+  const form = document.getElementById('coverage-form') as HTMLFormElement | null;
+  const svg = document.getElementById('india-coverage-svg');
+  const inspectLabel = document.getElementById('map-inspect-label');
+  const resultEl = document.getElementById('coverage-result');
+  const quoteRouteBtn = document.getElementById('coverage-quote-btn');
+
+  if (form && svg && inspectLabel && resultEl) {
+    const originSel = form.elements.namedItem('origin') as HTMLSelectElement;
+    const originCity = form.elements.namedItem('originCity') as HTMLInputElement;
+    const destSel = form.elements.namedItem('destination') as HTMLSelectElement;
+    const destCity = form.elements.namedItem('destinationCity') as HTMLInputElement;
+    const vehicleSel = form.elements.namedItem('vehicle') as HTMLSelectElement;
+
+    const targetBtns = document.querySelectorAll<HTMLButtonElement>('[data-map-target]');
+    const regions = svg.querySelectorAll<SVGPathElement>('[data-region]');
+
+    let mapTarget: 'destination' | 'origin' = 'destination';
+
+    const statusText: Record<string, string> = {
+      on: 'Covered',
+      off: 'Outside standard coverage',
+      ask: 'Contact dispatch to confirm',
+    };
+
+    const messages = {
+      missing: 'Choose both origin and destination states to check coverage.',
+      covered: 'Within standard coverage. Confirm your lane with dispatch.',
+      outside: 'Outside standard coverage. Call dispatch to confirm.',
+      confirm: 'Contact dispatch to confirm.',
+      local: 'Local transport: contact dispatch.',
+    };
+
+    function syncMapHighlights() {
+      regions.forEach((p) => {
+        const name = p.dataset.region || '';
+        p.classList.toggle('is-origin', name === originSel.value);
+        p.classList.toggle('is-dest', name === destSel.value);
+      });
+    }
+
+    function evaluateRoute() {
+      const oOpt = originSel.selectedOptions[0];
+      const dOpt = destSel.selectedOptions[0];
+      const sameState = originSel.value && originSel.value === destSel.value;
+
+      const status = coverage(
+        oOpt?.dataset.status,
+        dOpt?.dataset.status,
+        sameState ? originCity.value : '',
+        sameState ? destCity.value : ''
+      );
+
+      resultEl!.textContent = messages[status];
+      syncMapHighlights();
+    }
+
+    targetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mapTarget = (btn.dataset.mapTarget as 'destination' | 'origin') || 'destination';
+        targetBtns.forEach((b) => {
+          const active = b.dataset.mapTarget === mapTarget;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-orange', active);
+          b.classList.toggle('text-navy', active);
+          b.classList.toggle('font-bold', active);
+          b.classList.toggle('text-slate-muted', !active);
+        });
+      });
+    });
+
+    regions.forEach((p) => {
+      const name = p.dataset.region || '';
+      const st = p.dataset.status || 'off';
+      const inspect = () => {
+        inspectLabel.textContent = `${name} — ${statusText[st] || st}`;
+      };
+      const select = () => {
+        inspect();
+        if (mapTarget === 'origin') {
+          originSel.value = name;
+          if (name !== 'Maharashtra') originCity.value = '';
+        } else {
+          destSel.value = name;
+          destCity.value = '';
+        }
+        evaluateRoute();
+      };
+
+      p.addEventListener('mouseenter', inspect);
+      p.addEventListener('focus', inspect);
+      p.addEventListener('click', select);
+      p.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select();
+        }
+      });
+    });
+
+    originSel.addEventListener('change', () => {
+      if (originSel.value !== 'Maharashtra') originCity.value = '';
+      syncMapHighlights();
+      resultEl.textContent = 'Click Check Coverage to update lane status.';
+    });
+
+    destSel.addEventListener('change', () => {
+      syncMapHighlights();
+      if (destSel.value) evaluateRoute();
+      else resultEl.textContent = messages.missing;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      evaluateRoute();
+    });
+
+    quoteRouteBtn?.addEventListener('click', () => {
+      const pickup = [originCity.value.trim(), originSel.value].filter(Boolean).join(', ');
+      const delivery = [destCity.value.trim(), destSel.value].filter(Boolean).join(', ');
+      window.dispatchEvent(
+        new CustomEvent('nl:prefill-quote', {
+          detail: {
+            pickup: pickup || undefined,
+            delivery: delivery || undefined,
+            vehicle: vehicleSel.value || undefined,
+          },
+        })
+      );
+    });
+
+    syncMapHighlights();
+  }
+</script>
